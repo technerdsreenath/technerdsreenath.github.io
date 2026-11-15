@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sreenath Shankaran Nair - Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1a1a1a;
+      background: #f4f4f5;
+      padding: 30px 15px;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 40px 48px;
+      border: 1px solid #e4e4e7;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .header { text-align: center; margin-bottom: 18px; }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #111; }
+    .subtitle { font-size: 14px; font-weight: 600; color: #444; margin-top: 3px; }
+    .contact-bar { font-size: 12px; color: #555; margin-top: 5px; }
+    .contact-bar a { color: #0f766e; text-decoration: none; font-weight: 500; }
+    .contact-bar a:hover { text-decoration: underline; }
+    
+    .section { margin-top: 15px; }
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1.5px solid #111;
+      padding-bottom: 2px;
+      margin-bottom: 8px;
+      color: #111;
+    }
+    p, li { font-size: 12.5px; color: #262626; }
+    ul { list-style: disc; padding-left: 18px; margin-top: 4px; }
+    li { margin-bottom: 3px; }
+    
+    .item-header { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 12.5px; }
+    .item-sub { display: flex; justify-content: space-between; align-items: baseline; font-style: italic; font-size: 11.5px; color: #444; margin-bottom: 3px; }
+    .repo-link { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; color: #0f766e; text-decoration: none; }
+    .repo-link:hover { text-decoration: underline; }
+    
+    .skill-category { margin-bottom: 3px; }
+    .skill-label { font-weight: 700; color: #111; }
+    
+    .print-bar {
+      max-width: 820px;
+      margin: 0 auto 15px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #111;
+      color: #fff;
+      border-radius: 6px;
+    }
+    .print-btn {
+      background: #d9381e;
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .print-btn:hover { background: #b91c1c; }
+    .back-btn { color: #ccc; text-decoration: none; font-size: 12px; }
+    .back-btn:hover { color: #fff; }
+
+    @media (max-width: 600px) {
+      body { padding: 10px 8px; font-size: 12px; }
+      .page { padding: 24px 16px; }
+      .print-bar { flex-direction: column; gap: 8px; text-align: center; }
+      .item-header { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .item-sub { flex-direction: column; align-items: flex-start; gap: 2px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .page { border: none; box-shadow: none; padding: 20px 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span>Sreenath Shankaran Nair // Verified Resume Document</span>
+    <div>
+      <a href="index.html" class="back-btn" style="margin-right: 15px;">&larr; Back to Portfolio</a>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="header">
+      <h1>SREENATH SHANKARAN NAIR</h1>
+      <div class="subtitle">Data Analyst | Front-End Developer</div>
+      <div class="contact-bar">
+        Mumbai, Maharashtra, India &nbsp;|&nbsp; +91 7304530320 &nbsp;|&nbsp;
+        <a href="mailto:nair.sreenath.shankaran@gmail.com">nair.sreenath.shankaran@gmail.com</a>
+      </div>
+      <div class="contact-bar" style="margin-top: 2px;">
+        <a href="https://linkedin.com/in/sreenath-nair-28222a19b" target="_blank">linkedin.com/in/sreenath-nair-28222a19b</a> &nbsp;|&nbsp;
+        <a href="https://github.com/technerdsreenath" target="_blank">github.com/technerdsreenath</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Profile Summary</div>
+      <p>
+        B.Sc. Computer Science student (CGPA 8.38) who builds full-stack Django applications and analyzes data with Python, SQL, Excel and Tableau. Built SocietyHub, a statutory-compliant housing society portal with Razorpay payments and role-based access control, and co-developed Fintune, an AI-assisted finance companion, in a 24-hour hackathon. Completed data analytics and quantitative research simulations with Tata, Deloitte and J.P. Morgan. Seeking software developer and data analyst opportunities.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skill-category"><span class="skill-label">Languages:</span> Python, SQL, HTML/CSS</div>
+      <div class="skill-category"><span class="skill-label">Frameworks and Tools:</span> Django, Tailwind CSS, Git/GitHub, REST APIs, Razorpay API, Gemini API</div>
+      <div class="skill-category"><span class="skill-label">Databases:</span> PostgreSQL, Supabase</div>
+      <div class="skill-category"><span class="skill-label">Data and Analytics:</span> Excel, Tableau, EDA, Dashboarding, Monte Carlo Simulation</div>
+      <div class="skill-category"><span class="skill-label">Concepts:</span> Role-Based Access Control, Database Modeling, System Design</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Projects</div>
+      
+      <div style="margin-bottom: 10px;">
+        <div class="item-header">
+          <span>SocietyHub: Apartment Maintenance Portal</span>
+          <a href="https://github.com/technerdsreenath/SocietyHub" target="_blank" class="repo-link">github.com/technerdsreenath/SocietyHub</a>
+        </div>
+        <div class="item-sub">Python, Django, PostgreSQL (Supabase), Razorpay, Tailwind CSS, PWA</div>
+        <ul>
+          <li>Built a multi-role web platform for housing societies with 6 access levels (RBAC) and wing-scoped secretary permissions, covering billing, complaints, amenity booking, visitor logging and notices.</li>
+          <li>Coded Maharashtra Model Bye-Law No. 67 maintenance formulas (sinking fund, repair fund, service charges, non-occupancy cap) into an automated billing engine.</li>
+          <li>Integrated Razorpay payments with HMAC-SHA256 webhook verification and automatic PDF receipts; used atomic transactions and row locking to keep financial ledgers consistent.</li>
+          <li>Designed a 6-stage complaint state machine and collision-free amenity reservations; shipped as an installable PWA with web push notifications (Lighthouse: 96 performance, 94 accessibility, 100 PWA).</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="item-header">
+          <span>Fintune: AI-Assisted Personal Finance Optimize</span>
+          <a href="https://github.com/ShivamBhilare/FinTune" target="_blank" class="repo-link">github.com/ShivamBhilare/FinTune</a>
+        </div>
+        <div class="item-sub">Python, Django, PostgreSQL (Supabase), Gemini API, Allauth</div>
+        <ul>
+          <li>Integrated Gemini 1.5 Flash to extract and categorize transactions automatically from voice notes and receipt images.</li>
+          <li>Built a Monte Carlo Goal Path Simulator that estimates the probability of reaching long-term savings goals.</li>
+          <li>Developed a Quest and XP system in Django that rewards better spending habits through logic-based challenges.</li>
+          <li>Implemented the backend on Django and PostgreSQL (Supabase), with Allauth for secure authentication.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Virtual Job Simulations (Forage)</div>
+      <div class="item-header" style="margin-top: 4px;">
+        <span>J.P. Morgan, Quantitative Research: <span style="font-weight: 400;">estimated loan default risk by bucketing FICO scores (dynamic programming)</span></span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">Jul 2026</span>
+      </div>
+      <div class="item-header" style="margin-top: 4px;">
+        <span>Deloitte Australia, Data Analytics: <span style="font-weight: 400;">built a Tableau dashboard and used Excel to classify data and draw conclusions</span></span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">May 2026</span>
+      </div>
+      <div class="item-header" style="margin-top: 4px;">
+        <span>Tata Group, Data Analytics: <span style="font-weight: 400;">ran GenAI-assisted EDA and designed a customer delinquency risk framework</span></span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">May 2026</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Leadership and Activities</div>
+      <div class="item-header">
+        <span>ZIEGERS, Computer Science Department Fest</span>
+        <span style="font-weight: 600; font-size: 11.5px; color: #555;">SIES College</span>
+      </div>
+      <div class="item-header" style="font-size: 12px; margin-top: 2px;">
+        <span>Committee Head, DeCipher 2026</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">2026</span>
+      </div>
+      <ul>
+        <li>Led the committee team for the department’s annual fest, coordinating 4 team members.</li>
+      </ul>
+      <div class="item-header" style="font-size: 12px; margin-top: 3px;">
+        <span style="font-weight: 600;">Committee Member, Voidline 2025</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">2025</span>
+      </div>
+      <div class="item-header" style="font-size: 12px; margin-top: 2px;">
+        <span style="font-weight: 600;">Logistics Volunteer, Afterlife 2024</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">2024</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Certifications</div>
+      <div class="item-header" style="margin-top: 2px;">
+        <span>The Joy of Computing Using Python, NPTEL</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">Oct 2024</span>
+      </div>
+      <div class="item-header" style="margin-top: 2px;">
+        <span>Computer Networks, NPTEL</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">Oct 2026</span>
+      </div>
+      <div class="item-header" style="margin-top: 2px;">
+        <span>Claude 101, Anthropic</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">May 2026</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="item-header" style="margin-top: 2px;">
+        <span>B.Sc. Computer Science, SIES College of Arts, Science &amp; Commerce (Sion), University of Mumbai</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">June 2024 – Present</span>
+      </div>
+      <div style="font-weight: 700; color: #0f766e; font-size: 11.5px; margin-top: 1px;">CGPA: 8.38 (up to Semester 4)</div>
+      
+      <div class="item-header" style="margin-top: 5px;">
+        <span>H.S.C., SIES College of Arts, Science &amp; Commerce (Sion), University of Mumbai</span>
+        <span style="font-weight: 500; font-size: 11.5px; color: #555;">June 2022 – April 2024</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

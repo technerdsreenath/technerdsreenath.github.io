@@ -80,13 +80,13 @@
     /* Architectural Blueprint HUD Grid */
     .bg-hud-pattern {
       background-color: #fafaf9;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(13, 148, 136, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 95% 85%, rgba(225, 29, 72, 0.035) 0%, transparent 40%),
-        radial-gradient(circle, rgba(13, 148, 136, 0.22) 1.2px, transparent 1.2px),
-        linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 160px 160px, 32px 32px, 32px 32px;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(13, 148, 136, 0.09) 0%, transparent 65%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+        linear-gradient(to right, rgba(13, 148, 136, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 148, 136, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px, 200px 200px, 200px 200px;
     }
 
     /* Subtle HUD Corner Reticles & Interactive Spotlight on Cards */
@@ -192,14 +192,14 @@
 
     /* ==================== DARK MODE HUD THEME ==================== */
     html.dark body.bg-hud-pattern {
-      background-color: #070a10;
+      background-color: #060911;
       color: #e2e8f0;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 95% 85%, rgba(244, 63, 94, 0.07) 0%, transparent 42%),
-        radial-gradient(circle, rgba(45, 212, 191, 0.25) 1.2px, transparent 1.2px),
-        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(45, 212, 191, 0.14) 0%, transparent 65%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to right, rgba(45, 212, 191, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.07) 1px, transparent 1px);
     }
     html.dark header {
       background-color: rgba(10, 14, 22, 0.85) !important;
@@ -339,13 +339,12 @@
 </head>
 <body class="bg-hud-pattern text-stone-900 antialiased selection:bg-teal-100 selection:text-teal-900 min-h-screen flex flex-col relative">
 
-  <!-- ==================== BACKGROUND HUD ANIMATIONS (GLOW, SCAN BEAM & CONSTELLATION) ==================== -->
+  <!-- ==================== BACKGROUND HUD ANIMATIONS (AURORA DEPTH & INTERACTIVE MESH) ==================== -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <div class="hud-ambient-glow absolute -top-36 -left-20 w-[44vmax] h-[44vmax] rounded-full bg-teal-500/[0.11] dark:bg-teal-400/[0.16] blur-3xl"></div>
-    <div class="hud-ambient-glow absolute -bottom-44 -right-20 w-[42vmax] h-[42vmax] rounded-full bg-cyan-500/[0.08] dark:bg-violet-500/[0.14] blur-3xl" style="animation-delay: -9s;"></div>
-    <div class="hud-scan-beam absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-transparent via-teal-500/[0.05] to-transparent"></div>
+    <div class="hud-ambient-glow absolute -top-40 -left-24 w-[46vmax] h-[46vmax] rounded-full bg-teal-500/[0.08] dark:bg-teal-400/[0.14] blur-[100px] will-change-transform"></div>
+    <div class="hud-ambient-glow absolute -bottom-44 -right-24 w-[44vmax] h-[44vmax] rounded-full bg-cyan-500/[0.06] dark:bg-indigo-500/[0.13] blur-[110px] will-change-transform" style="animation-delay: -9s;"></div>
   </div>
-  <canvas id="hud-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-85"></canvas>
+  <canvas id="hud-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
 
   <!-- ==================== AMBIENT HUD WATERMARK MARGINS (3XL DESKTOPS ONLY) ==================== -->
   <div class="hidden 3xl:flex fixed left-5 bottom-12 flex-col items-center space-y-3 pointer-events-none select-none z-10 text-[10px] font-mono text-stone-400/60 uppercase tracking-widest [writing-mode:vertical-rl] rotate-180">
@@ -1172,262 +1171,261 @@
         });
       }
 
-      // 6. Interactive HUD Background Canvas (Constellation, Data Pulses, Rotating Reticles & Click Telemetry)
+      // 6. High-DPI Interactive HUD Mesh (Parallax Depth, Cursor Glow, Comet Pulses & Telemetry Waves)
       const canvas = document.getElementById('hud-canvas');
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (canvas && canvas.getContext && !prefersReducedMotion) {
         const ctx = canvas.getContext('2d');
-        let width, height;
-        let particles = [];
-        let crosshairs = [];
+        let width = 0, height = 0, dpr = 1;
+        let nodes = [];
         let ripples = [];
-        let dataPulses = [];
-        let mouse = { x: null, y: null, maxDist: 170 };
-        let animationFrameId;
+        let pulses = [];
+        let mouse = { x: null, y: null, tx: null, ty: null, radius: 190 };
+        let lastScrollY = window.scrollY || 0;
         let tick = 0;
 
         const isMobile = window.innerWidth < 768;
-        const particleCount = isMobile ? 24 : Math.min(72, Math.floor(window.innerWidth / 22));
-        const crosshairCount = isMobile ? 4 : 8;
+        const nodeCount = isMobile ? 26 : Math.min(68, Math.floor(window.innerWidth / 24));
 
         function resize() {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
         window.addEventListener('resize', resize, { passive: true });
         resize();
 
-        // Track subtle mouse proximity on desktop
         if (!isMobile) {
-          window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
+          window.addEventListener('pointermove', (e) => {
+            mouse.tx = e.clientX;
+            mouse.ty = e.clientY;
+            if (mouse.x === null) {
+              mouse.x = e.clientX;
+              mouse.y = e.clientY;
+            }
           }, { passive: true });
 
-          window.addEventListener('mouseleave', () => {
-            mouse.x = null;
-            mouse.y = null;
+          window.addEventListener('pointerleave', () => {
+            mouse.tx = null;
+            mouse.ty = null;
           }, { passive: true });
         }
 
-        // Click / Tap anywhere spawns a crisp dual-ring HUD telemetry ping
         window.addEventListener('pointerdown', (e) => {
           ripples.push({
             x: e.clientX,
             y: e.clientY,
-            radius: 4,
-            maxRadius: isMobile ? 54 : 78,
-            alpha: 0.45,
-            isInteractive: true
+            r: 4,
+            maxR: isMobile ? 64 : 92,
+            alpha: 0.42
           });
         }, { passive: true });
 
-        // Particle generator
-        for (let i = 0; i < particleCount; i++) {
-          particles.push({
+        // Initialize depth-layered nodes
+        for (let i = 0; i < nodeCount; i++) {
+          const z = 0.45 + Math.random() * 0.55; // depth layer
+          nodes.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.42,
-            vy: (Math.random() - 0.5) * 0.42,
-            radius: Math.random() * 1.6 + 1.3,
+            vx: (Math.random() - 0.5) * 0.34 * z,
+            vy: (Math.random() - 0.5) * 0.34 * z,
+            z,
+            baseR: (1.1 + Math.random() * 1.3) * z,
             phase: Math.random() * Math.PI * 2,
-            hasReticle: i < (isMobile ? 2 : 5),
-            color: Math.random() > 0.35 ? 'rgba(13, 148, 136, 0.55)' : 'rgba(225, 29, 72, 0.4)'
+            isAccent: i % 7 === 0
           });
         }
 
-        // HUD Crosshair generator
-        for (let i = 0; i < crosshairCount; i++) {
-          crosshairs.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: (Math.random() - 0.5) * 0.22,
-            size: Math.random() * 4 + 4.5,
-            angle: Math.random() * Math.PI,
-            vAngle: (Math.random() - 0.5) * 0.008,
-            alpha: Math.random() * 0.22 + 0.16
-          });
+        function getPalette() {
+          const dark = document.documentElement.classList.contains('dark');
+          return dark
+            ? {
+                primary: [45, 212, 191],   // teal-400
+                secondary: [56, 189, 248], // sky-400
+                nodeAlpha: 0.72,
+                lineAlpha: 0.24,
+                glowAlpha: 0.14
+              }
+            : {
+                primary: [13, 148, 136],   // teal-600
+                secondary: [14, 116, 144], // cyan-700
+                nodeAlpha: 0.52,
+                lineAlpha: 0.17,
+                glowAlpha: 0.08
+              };
         }
 
-        function hudColor(alpha) {
-          const isDark = document.documentElement.classList.contains('dark');
-          return isDark ? `rgba(45, 212, 191, ${alpha})` : `rgba(13, 148, 136, ${alpha})`;
-        }
-
-        function drawCrosshair(x, y, s, a, angle) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(angle);
-          ctx.strokeStyle = hudColor(a);
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(-s, 0);
-          ctx.lineTo(s, 0);
-          ctx.moveTo(0, -s);
-          ctx.lineTo(0, s);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        function drawTargetReticle(x, y, r, angle, pulseAlpha) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(angle);
-          ctx.strokeStyle = hudColor(0.22 + pulseAlpha * 0.12);
-          ctx.lineWidth = 1;
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath();
-          ctx.arc(0, 0, r, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
+        function rgba(rgb, a) {
+          return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`;
         }
 
         function animate() {
           if (document.hidden) {
-            animationFrameId = requestAnimationFrame(animate);
+            requestAnimationFrame(animate);
             return;
           }
 
           tick += 0.016;
           ctx.clearRect(0, 0, width, height);
+          const pal = getPalette();
 
-          // Spawn occasional telemetry ping ripple from a random node
-          if (Math.random() < (isMobile ? 0.012 : 0.024) && ripples.length < 4) {
-            const origin = particles[Math.floor(Math.random() * particles.length)];
-            ripples.push({
-              x: origin.x,
-              y: origin.y,
-              radius: 3,
-              maxRadius: isMobile ? 36 : 52,
-              alpha: 0.32
-            });
+          // Smooth pointer interpolation
+          if (mouse.tx !== null && mouse.ty !== null) {
+            mouse.x += (mouse.tx - mouse.x) * 0.16;
+            mouse.y += (mouse.ty - mouse.y) * 0.16;
+          } else if (mouse.x !== null) {
+            mouse.x = null;
+            mouse.y = null;
           }
 
-          // Update & draw telemetry ripples
+          // Subtle scroll parallax delta
+          const curScrollY = window.scrollY || 0;
+          const scrollDelta = Math.max(-24, Math.min(24, curScrollY - lastScrollY));
+          lastScrollY = curScrollY;
+
+          // Draw subtle cursor radial aura on desktop
+          if (mouse.x !== null) {
+            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, mouse.radius);
+            aura.addColorStop(0, rgba(pal.primary, pal.glowAlpha));
+            aura.addColorStop(0.55, rgba(pal.secondary, pal.glowAlpha * 0.4));
+            aura.addColorStop(1, rgba(pal.primary, 0));
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(mouse.x, mouse.y, mouse.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Update & draw click telemetry waves
           for (let i = ripples.length - 1; i >= 0; i--) {
             const rp = ripples[i];
-            rp.radius += rp.isInteractive ? 1.5 : 0.65;
-            const progress = rp.radius / rp.maxRadius;
-            const currentAlpha = rp.alpha * (1 - progress);
-            if (progress >= 1) {
+            rp.r += 2.1;
+            const p = rp.r / rp.maxR;
+            if (p >= 1) {
               ripples.splice(i, 1);
               continue;
             }
-            ctx.strokeStyle = hudColor(currentAlpha);
-            ctx.lineWidth = rp.isInteractive ? 1.25 : 1;
+            const easeAlpha = rp.alpha * (1 - p) * (1 - p);
+            ctx.strokeStyle = rgba(pal.primary, easeAlpha);
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
-            ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
             ctx.stroke();
-            if (rp.isInteractive && rp.radius > 10) {
-              ctx.strokeStyle = `rgba(225, 29, 72, ${currentAlpha * 0.55})`;
-              ctx.lineWidth = 0.8;
-              ctx.beginPath();
-              ctx.arc(rp.x, rp.y, rp.radius * 0.62, 0, Math.PI * 2);
-              ctx.stroke();
-            }
           }
 
-          // Draw rotating HUD Crosshairs
-          for (let i = 0; i < crosshairs.length; i++) {
-            const ch = crosshairs[i];
-            ch.x += ch.vx;
-            ch.y += ch.vy;
-            ch.angle += ch.vAngle;
-            if (ch.x < 0) ch.x = width;
-            if (ch.x > width) ch.x = 0;
-            if (ch.y < 0) ch.y = height;
-            if (ch.y > height) ch.y = 0;
-            drawCrosshair(ch.x, ch.y, ch.size, ch.alpha, ch.angle);
-          }
+          // Update nodes
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx + Math.sin(tick * 0.7 + n.phase) * 0.08 * n.z;
+            n.y += n.vy + Math.cos(tick * 0.6 + n.phase) * 0.08 * n.z - scrollDelta * 0.12 * n.z;
 
-          // Update & draw particles
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
+            if (n.x < -10) n.x = width + 10;
+            if (n.x > width + 10) n.x = -10;
+            if (n.y < -10) n.y = height + 10;
+            if (n.y > height + 10) n.y = -10;
 
-            if (p.x < 0 || p.x > width) {
-              p.vx *= -1;
-              p.x = Math.max(0, Math.min(width, p.x));
-            }
-            if (p.y < 0 || p.y > height) {
-              p.vy *= -1;
-              p.y = Math.max(0, Math.min(height, p.y));
-            }
-
-            // Interactive cursor repulsion & proximity link on desktop
+            let boost = 0;
             if (mouse.x !== null) {
-              const mdx = p.x - mouse.x;
-              const mdy = p.y - mouse.y;
-              const mdist = Math.hypot(mdx, mdy);
-              if (mdist < 125 && mdist > 1) {
-                p.x += (mdx / mdist) * 1.35;
-                p.y += (mdy / mdist) * 1.35;
+              const dx = n.x - mouse.x;
+              const dy = n.y - mouse.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < mouse.radius && dist > 1) {
+                const factor = 1 - dist / mouse.radius;
+                boost = factor;
+                // Smooth elastic push
+                const push = factor * factor * 1.15 * n.z;
+                n.x += (dx / dist) * push;
+                n.y += (dy / dist) * push;
               }
-              if (mdist < mouse.maxDist && mdist > 8) {
-                const malpha = (1 - mdist / mouse.maxDist) * 0.34;
-                ctx.strokeStyle = hudColor(malpha);
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(mouse.x, mouse.y);
-                ctx.stroke();
-              }
-            }
-
-            const pulse = (Math.sin(tick * 2 + p.phase) + 1) * 0.5;
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius + pulse * 0.45, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (p.hasReticle) {
-              drawTargetReticle(p.x, p.y, 11 + pulse * 2.5, tick * 0.6 + p.phase, pulse);
             }
 
             // Connect nearby nodes
-            for (let j = i + 1; j < particles.length; j++) {
-              const p2 = particles[j];
-              const dx = p.x - p2.x;
-              const dy = p.y - p2.y;
+            for (let j = i + 1; j < nodes.length; j++) {
+              const n2 = nodes[j];
+              const dx = n.x - n2.x;
+              const dy = n.y - n2.y;
               const dist = Math.hypot(dx, dy);
+              const maxLink = 145;
 
-              if (dist < 140) {
-                const alpha = (1 - dist / 140) * 0.28;
-                ctx.strokeStyle = hudColor(alpha);
-                ctx.lineWidth = 0.9;
+              if (dist < maxLink) {
+                let linkBoost = 0;
+                if (mouse.x !== null) {
+                  const mx = (n.x + n2.x) * 0.5 - mouse.x;
+                  const my = (n.y + n2.y) * 0.5 - mouse.y;
+                  const mdist = Math.hypot(mx, my);
+                  if (mdist < mouse.radius) {
+                    linkBoost = (1 - mdist / mouse.radius) * 0.22;
+                  }
+                }
+                const alpha = (1 - dist / maxLink) * pal.lineAlpha + linkBoost;
+                ctx.strokeStyle = rgba(pal.primary, Math.min(0.55, alpha));
+                ctx.lineWidth = 0.75 + linkBoost * 1.6;
                 ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(p2.x, p2.y);
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(n2.x, n2.y);
                 ctx.stroke();
 
-                // Occasional data pulse traveling along edge
-                if (Math.random() < 0.0025 && dataPulses.length < (isMobile ? 4 : 12)) {
-                  dataPulses.push({ a: p, b: p2, t: 0, speed: 0.025 + Math.random() * 0.02 });
+                if (Math.random() < 0.0018 && pulses.length < (isMobile ? 4 : 10)) {
+                  pulses.push({ a: n, b: n2, t: 0, speed: 0.02 + Math.random() * 0.018 });
                 }
               }
             }
+
+            // Draw node core & subtle halo
+            const pulse = (Math.sin(tick * 2.2 + n.phase) + 1) * 0.5;
+            const r = n.baseR + boost * 1.2 + pulse * 0.35;
+            const rgb = n.isAccent ? pal.secondary : pal.primary;
+            const alpha = Math.min(0.95, pal.nodeAlpha * n.z + boost * 0.35);
+
+            if (boost > 0.25 || n.isAccent) {
+              ctx.fillStyle = rgba(rgb, alpha * 0.2);
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, r * 2.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.fillStyle = rgba(rgb, alpha);
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+            ctx.fill();
           }
 
-          // Update & draw traveling data pulses
-          for (let i = dataPulses.length - 1; i >= 0; i--) {
-            const dp = dataPulses[i];
+          // Update & draw comet-trail data pulses
+          for (let i = pulses.length - 1; i >= 0; i--) {
+            const dp = pulses[i];
             dp.t += dp.speed;
             if (dp.t >= 1) {
-              dataPulses.splice(i, 1);
+              pulses.splice(i, 1);
               continue;
             }
             const px = dp.a.x + (dp.b.x - dp.a.x) * dp.t;
             const py = dp.a.y + (dp.b.y - dp.a.y) * dp.t;
-            ctx.fillStyle = 'rgba(13, 148, 136, 0.85)';
+            const tailT = Math.max(0, dp.t - 0.14);
+            const tx = dp.a.x + (dp.b.x - dp.a.x) * tailT;
+            const ty = dp.a.y + (dp.b.y - dp.a.y) * tailT;
+
+            const grad = ctx.createLinearGradient(tx, ty, px, py);
+            grad.addColorStop(0, rgba(pal.primary, 0));
+            grad.addColorStop(1, rgba(pal.primary, 0.85));
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.arc(px, py, 2, 0, Math.PI * 2);
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            ctx.fillStyle = rgba(pal.secondary, 0.95);
+            ctx.beginPath();
+            ctx.arc(px, py, 1.8, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          animationFrameId = requestAnimationFrame(animate);
+          requestAnimationFrame(animate);
         }
 
         animate();
